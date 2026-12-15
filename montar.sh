@@ -32,6 +32,7 @@ cat > "$APP/Contents/Info.plist" <<'PL'
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
 <key>LSUIElement</key><true/>
+<key>NSCameraReactionEffectGesturesEnabledDefault</key><false/>
 <key>NSCameraUsageDescription</key><string>O Olho de Ovelha olha a webcam para saber se é o dono na frente do Mac.</string>
 </dict></plist>
 PL

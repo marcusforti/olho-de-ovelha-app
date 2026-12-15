@@ -4,11 +4,10 @@
 // Uso: "Olho de Ovelha.app" (vigia)  |  "Olho de Ovelha.app" --args --cadastrar (grava o rosto)
 import AppKit
 import AVFoundation
-import CoreImage
 import CryptoKit
 
 let ESPERA: TimeInterval = 10
-let INTERVALO: TimeInterval = 0.5
+let INTERVALO: TimeInterval = 1.0  // um quadro por segundo basta para a espera de 10 s
 let CASA = NSHomeDirectory() + "/.olho-de-ovelha"
 // cerebro.py, modelos/ e animacoes/ vão dentro do app (Contents/Resources)
 let PASTA = Bundle.main.resourcePath!
@@ -64,14 +63,14 @@ final class Cerebro {
 // ---------- câmera ----------
 final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     let sessao = AVCaptureSession()
-    let ci = CIContext()
     var ultimo = Date.distantPast
     var ocupado = false
     var aoQuadro: ((Data) -> Void)?
     var ultimoQuadro = Date.distantPast
 
     func ligar() {
-        sessao.sessionPreset = .vga640x480
+        // resolução baixa e poucos quadros: gasta menos RAM e CPU
+        sessao.sessionPreset = sessao.canSetSessionPreset(.cif352x288) ? .cif352x288 : .vga640x480
         guard let disp = AVCaptureDevice.default(for: .video),
               let ent = try? AVCaptureDeviceInput(device: disp), sessao.canAddInput(ent) else {
             registrar("camera: nenhuma webcam"); return
@@ -79,6 +78,7 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
         sessao.addInput(ent)
         let out = AVCaptureVideoDataOutput()
         out.alwaysDiscardsLateVideoFrames = true
+        out.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
         out.setSampleBufferDelegate(self, queue: DispatchQueue(label: "camera"))
         sessao.addOutput(out)
         sessao.startRunning()
@@ -90,11 +90,18 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
         guard !ocupado, Date().timeIntervalSince(ultimo) >= INTERVALO,
               let px = CMSampleBufferGetImageBuffer(sb) else { return }
         ultimo = Date()
-        let img = CIImage(cvPixelBuffer: px)
-        guard let cs = CGColorSpace(name: CGColorSpace.sRGB),
-              let jpeg = ci.jpegRepresentation(of: img, colorSpace: cs, options: [:]) else { return }
+        // imagem crua (BGRA), sem JPEG nem placa de vídeo: economiza RAM
+        CVPixelBufferLockBaseAddress(px, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(px, .readOnly) }
+        guard let base = CVPixelBufferGetBaseAddress(px) else { return }
+        var w = UInt32(CVPixelBufferGetWidth(px)).bigEndian
+        var h = UInt32(CVPixelBufferGetHeight(px)).bigEndian
+        let linha = CVPixelBufferGetBytesPerRow(px)
+        var l = UInt32(linha).bigEndian
+        var quadro = Data(bytes: &w, count: 4) + Data(bytes: &h, count: 4) + Data(bytes: &l, count: 4)
+        quadro.append(Data(bytes: base, count: linha * CVPixelBufferGetHeight(px)))
         ocupado = true
-        aoQuadro?(jpeg)
+        aoQuadro?(quadro)
     }
 }
 
@@ -301,6 +308,9 @@ final class App: NSObject, NSApplicationDelegate {
     }
 }
 
+// sem efeitos de câmera do macOS (reações, enquadramento): eles carregam ~100 MB
+AVCaptureDevice.centerStageControlMode = .app
+AVCaptureDevice.isCenterStageEnabled = false
 let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 let delegado = App()
