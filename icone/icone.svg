@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2830"/><stop offset="1" stop-color="#0E0D12"/></linearGradient>
+<radialGradient id="lente" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#3a3640"/><stop offset="1" stop-color="#060509"/></radialGradient>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+<g transform="translate(152 168) scale(3.6)">
+<path d="M21 79C33 27 54 32 77 44H123C146 32 167 27 179 79L184 110C182 150 149 178 100 178Q88 178 80 176Q64 188 35 190Q44 175 45 164Q16 143 16 110Z" fill="#222126" stroke="#FF3045" stroke-width="5"/>
+<path fill="#060509" fill-rule="evenodd" d="M30 110C30 90 44 68 66 71Q100 79 134 71C156 68 170 90 170 110C170 148 142 164 100 164C58 164 30 148 30 110Z"/>
+<path fill="#FF3045" fill-rule="evenodd" d="M32 61C5 76 1 106 10 124C19 141 40 136 46 123C51 111 40 98 29 108C41 107 37 123 28 118C17 111 23 83 51 77Z"/>
+<g transform="translate(200 0) scale(-1 1)"><path fill="#FF3045" fill-rule="evenodd" d="M32 61C5 76 1 106 10 124C19 141 40 136 46 123C51 111 40 98 29 108C41 107 37 123 28 118C17 111 23 83 51 77Z"/></g>
+<path d="M26 68Q31 47 47 40Q58 30 73 37C84 16 116 16 127 37Q142 30 153 40Q169 47 174 68Q166 81 146 81C127 81 131 71 115 77Q100 84 85 77C69 71 73 81 54 81Q34 81 26 68Z" fill="#161519" stroke="#EA253B" stroke-width="3.5"/>
+<path fill="#423a40" fill-rule="evenodd" d="M40 76C60 85 69 68 84 74Q100 80 116 74C131 68 140 85 160 76C141 91 129 76 116 81Q100 87 84 81C71 76 59 91 40 76Z"/>
+<!-- olho esquerdo: o de sempre -->
+<rect x="64" y="96" width="16" height="34" rx="8" fill="#FFF8EB"/>
+<!-- olho direito: a lente que vigia -->
+<circle cx="128" cy="113" r="21" fill="#FFF8EB"/>
+<circle cx="128" cy="113" r="14.5" fill="url(#lente)" stroke="#FF3045" stroke-width="3"/>
+<circle cx="128" cy="113" r="5" fill="#FF3045"/>
+<circle cx="123" cy="107.5" r="3" fill="#FFFFFF" opacity="0.9"/>
+</g>
+</svg>

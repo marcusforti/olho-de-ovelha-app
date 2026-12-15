@@ -1,0 +1,6 @@
+modelos/
+animacoes/.previas/
+LEIA-ME.md
+*.npy
+*.sha256
+.DS_Store
