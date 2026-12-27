@@ -11,7 +11,12 @@ if [ ! -x "$HOME/.venvs/olho-de-ovelha/bin/python" ]; then
 fi
 echo "→ Montando o app…"; ./montar.sh
 read "NOME?Seu nome (aparece na capa): "; [ -n "$NOME" ] && echo "$NOME" > "$CASA/nome"
-read -s "PIN?PIN de emergência (números): "; echo
+while true; do
+  read -s "PIN?PIN de emergência (só números, 4 ou mais): "; echo
+  [[ "$PIN" =~ ^[0-9]{4,}$ ]] || { echo "Precisa ter só números, 4 ou mais."; continue; }
+  read -s "PIN2?Repita o PIN: "; echo
+  [ "$PIN" = "$PIN2" ] && break; echo "Os dois não batem. De novo."
+done
 printf %s "$PIN" | shasum -a 256 | cut -d' ' -f1 > "$CASA/pin.sha256"
 echo "→ Cadastro do rosto: olhe para a câmera, sozinho, por uns 20 segundos. Permita o acesso à câmera se o Mac pedir."
 open -W "$HOME/Applications/Olho de Ovelha.app" --args --cadastrar
