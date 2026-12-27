@@ -17,7 +17,7 @@ Feito para quem deixa agentes de IA trabalhando no Mac o dia todo: a m√°quina n√
 
 ## Instalar (macOS 14 ou mais novo)
 ```sh
-git clone https://github.com/marcusforti/olho-de-ovelha.git && cd olho-de-ovelha
+git clone https://github.com/marcusforti/olho-de-ovelha-app.git && cd olho-de-ovelha-app
 ./instalar.sh
 ```
 O instalador prepara o Python com OpenCV, baixa os modelos, monta o app em `~/Applications`, pergunta seu nome e um PIN, cadastra seu rosto e deixa o app ligando junto com o Mac.
